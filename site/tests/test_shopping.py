@@ -98,6 +98,9 @@ def test_list_page(monkeypatch) -> None:  # type: ignore[no-untyped-def]
     assert r.status_code == 200
     assert "Dairy and eggs" in r.text
     assert "6" in r.text  # eggs, doubled
+    # Send to shopping list is there for app.js to show the owner, hidden for anyone else.
+    assert "data-send-list" in r.text and 'data-send-list data-send-to="https://' in r.text
+    assert 'data-plan-title="' in r.text and 'data-name="' in r.text and "data-staple" in r.text
     # The service worker is gone; app.js unregisters it where it was installed.
     assert client.get("/sw.js").status_code == 404
 

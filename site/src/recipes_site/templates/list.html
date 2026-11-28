@@ -9,7 +9,7 @@
   <p class="muted small">Making:</p>
   <ul class="plan-list">
     {% for recipe, scale, scale_label in plan %}
-    <li data-plan-item="{{ recipe.slug }}">
+    <li data-plan-item="{{ recipe.slug }}" data-plan-title="{{ recipe.title }}">
       <a href="/{{ recipe.slug }}{% if scale != 1 %}?scale={{ scale }}{% endif %}">{{ recipe.title }}</a>
       <span class="muted small">{{ scale_label }}</span>
       <button type="button" class="link-button" data-plan-remove="{{ recipe.slug }}">Remove</button>
@@ -23,6 +23,8 @@
 
 {% if sections %}
 <div class="list-actions">
+  {# Only for the owner: app.js shows it once /me/whoami answers. #}
+  <button type="button" class="pill is-on" data-send-list data-send-to="https://shopping-list.skalchemy.com/adhoc/import" hidden>Send to shopping list</button>
   <button type="button" class="pill" data-clear-bought>Uncheck all</button>
   <button type="button" class="pill" data-clear-plan>Clear the list</button>
 </div>
@@ -38,7 +40,7 @@
     <ul class="ingredients">
       {% for entry in section.entries %}
       <li>
-        <button type="button" class="ing" data-bought="{{ entry.key }}" aria-pressed="false">
+        <button type="button" class="ing" data-bought="{{ entry.key }}" data-name="{{ entry.label }}" data-amount="{{ entry.amount }}"{% if section.name == "Staples" %} data-staple{% endif %} aria-pressed="false">
           <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
           <span class="ing-text">{% if entry.amount %}<strong>{{ entry.amount }}</strong> {% endif %}{{ entry.label }}{% if entry.amount and entry.unscaled %} <span class="muted">+ more to taste</span>{% endif %}{% if plan | length > 1 %}<span class="from muted"> {{ entry.recipes | join(", ") }}</span>{% endif %}</span>
         </button>

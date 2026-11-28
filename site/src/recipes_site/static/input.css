@@ -214,6 +214,7 @@
   .pill { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 44px; padding: 0 0.9rem; border-radius: 22px; border: 2px solid var(--color-line); background: transparent; color: var(--color-text); font-weight: 700; text-decoration: none; box-sizing: border-box; }
   .pill:hover { border-color: var(--color-accent); color: var(--color-text); }
   .pill.is-on { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+  .pill[hidden] { display: none; }
   .scale-note { margin: 0.25rem 0 0; }
   .cook-section { margin-top: 1.5rem; }
   .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.35rem; }

@@ -98,6 +98,8 @@
     person.setAttribute("aria-label", "You're signed in: dark mode and your cook log");
     var link = document.querySelector("[data-person-link]");
     if (link) link.textContent = "Cook log";
+    var send = document.querySelector("[data-send-list]");
+    if (send) send.hidden = false;
     if (owner && window.htmx) htmx.trigger(owner, "owner");
   }
   if (person && window.htmx) {
@@ -277,6 +279,33 @@
       store(PLAN, null);
       store(BOUGHT, null);
       location.replace("/list");
+    });
+    // Send to shopping list (the owner's app): the list rides in the link's
+    // fragment as base64url JSON, which never reaches a server. Staples and
+    // anything checked here arrive checked there.
+    var sendBtn = document.querySelector("[data-send-list]");
+    if (sendBtn) sendBtn.addEventListener("click", function () {
+      var all = Array.prototype.map.call(document.querySelectorAll("[data-plan-title]"), function (li) {
+        return li.getAttribute("data-plan-title");
+      });
+      var titles = all.slice();
+      var items = rows.map(function (b) {
+        var have = b.hasAttribute("data-staple") || !!bought[b.getAttribute("data-bought")];
+        return { name: b.getAttribute("data-name"), note: b.getAttribute("data-amount") || "", have: have };
+      });
+      var lines = items.map(function (i) {
+        return "- " + (i.note ? i.note + " " : "") + i.name + (i.have ? " (have)" : "");
+      });
+      // At most 80 characters, cut after a whole recipe title.
+      var name = titles.join(", ");
+      while (Array.from(name).length > 80 && titles.length > 1) name = (titles = titles.slice(0, -1)).join(", ");
+      name = Array.from(name).slice(0, 80).join("");
+      var payload = { v: 1, name: name, text: all.join(", ") + "\n\n" + lines.join("\n"), items: items };
+      var bytes = new TextEncoder().encode(JSON.stringify(payload));
+      var bin = "";
+      bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+      var b64 = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      window.open(sendBtn.getAttribute("data-send-to") + "#" + b64, "_blank", "noopener");
     });
     var clearBought = document.querySelector("[data-clear-bought]");
     if (clearBought) clearBought.addEventListener("click", function () {

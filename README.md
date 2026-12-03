@@ -308,6 +308,7 @@ I have tried to be explicit in these recipes, but sometimes I've been doing some
 - [Maple pecan cookies](sweets/cookies/maple-pecan-cookies.md)
 - [Molasses cookies](sweets/cookies/molasses-cookies.md)
 - [Oatmeal cookies](sweets/cookies/oatmeal-cookies.md)
+- [Ranger cookies](sweets/cookies/ranger-cookies.md)
 - [Snickerdoodles](sweets/cookies/snickerdoodles.md)
 - [Soft and chewy peanut butter cookies](sweets/cookies/peanut-butter-cookies.md)
 - Sugar cookies

@@ -4,7 +4,7 @@ serves: 4–6
 
 # Biscuits and gravy
 
-Gravy by Colby; biscuits adapted from Paula Deen. See also [biscuits](../bread/biscuits.md) for a standalone biscuit recipe.
+Gravy by Colby. Serve it over the house [biscuits](../bread/biscuits.md).
 
 ## Ingredients
 
@@ -17,12 +17,7 @@ Gravy by Colby; biscuits adapted from Paula Deen. See also [biscuits](../bread/b
 
 ### Biscuits
 
-- 2 cups all-purpose flour
-- 1 teaspoon sugar
-- 1 tablespoon baking powder
-- 1 teaspoon salt
-- 1 stick (8 tablespoons) butter, cubed
-- ¾ cup milk (more or less as needed)
+- 1 batch [biscuits](../bread/biscuits.md)
 
 ## Instructions
 
@@ -35,10 +30,4 @@ Gravy by Colby; biscuits adapted from Paula Deen. See also [biscuits](../bread/b
 
 ### Biscuits
 
-1. Preheat oven to 425°F.
-2. In a large bowl, combine the flour, sugar, baking powder, and salt.
-3. Cut in the butter until the mixture looks like cornmeal.
-4. Make a well in the center and slowly add the milk. Knead with your fingers, adding more milk as needed.
-5. Turn out onto a lightly floured surface and roll to desired thickness. Cut with a small biscuit cutter.
-6. Butter the bottom of a skillet. Place biscuits in the pan.
-7. Bake 12 minutes or until golden brown.
+1. Make a batch of [biscuits](../bread/biscuits.md). Start them before the sausage; the gravy comes together while they bake.

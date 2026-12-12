@@ -35,6 +35,8 @@ Persistent preferences that should shape suggestions, edits, and new recipes acr
 
 **Butter.** Salted is the default, always. A recipe may name an alternative when it genuinely matters, but say why, and expect salted to be used anyway: nobody is buying unsalted butter for one recipe.
 
+**Dairy and fats on hand.** Whole milk and heavy cream are always in the house; buttermilk, lard, and shortening never are (buttermilk is expensive and sold in more than gets used). Write recipes around butter, milk, and cream. Where buttermilk's tang or acid matters, use milk soured with lemon juice and say so. To cut butter into flour, use a pastry cutter on cold cubed butter, not grated frozen butter. `bread/biscuits.md` is the reference.
+
 **Cooking for guests.** Some dishes get made for people with dietary or religious restrictions (for example, vegan, or no coffee or tea). Those are per-occasion constraints, not house rules. When a request mentions one, honor it everywhere, including hidden sources like black tea as a pickle tannin (use toasted oak cubes or grape leaves instead).
 
 **Grilling.** Grilled recipes get cooked on both charcoal and gas, so write the method for both: call out charcoal technique (wood chunks, char) and give a gas path rather than assuming charcoal. See `sides-and-starters/grilled-artichokes.md`.

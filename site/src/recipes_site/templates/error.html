@@ -1,0 +1,8 @@
+{# Any error answered to a page load (recipes_site.errors). It also renders a 500,
+   so no database reads here. #}
+{% extends "base.html" %}
+{% block title %}{{ error_title }} · recipes{% endblock %}
+{% block content %}
+<h1 class="recipe-title">{{ error_title }}</h1>
+<p>{{ error_message }} {% if can_retry %}<a href="">Try again</a>, or go <a href="/">back to all recipes</a>.{% else %}<a href="/">Back to all recipes</a>.{% endif %}</p>
+{% endblock %}

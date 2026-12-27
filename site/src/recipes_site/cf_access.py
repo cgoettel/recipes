@@ -15,10 +15,11 @@ from functools import lru_cache
 import jwt
 import structlog
 from fastapi import Request
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import Response
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from recipes_site.config import Settings
+from recipes_site.errors import PRIVATE, error_response
 
 logger = structlog.get_logger()
 
@@ -50,11 +51,8 @@ def verify(token: str, team_domain: str, audience: str, allowed: set[str]) -> st
 
 
 def _forbidden(request: Request) -> Response:
-    """A plain page for a browser that reaches /me signed in as someone else."""
-    templates = getattr(request.app.state, "templates", None)
-    if templates is not None and "text/html" in request.headers.get("accept", ""):
-        return templates.TemplateResponse(request, "private.html", status_code=403)  # type: ignore[no-any-return]
-    return JSONResponse({"detail": "forbidden"}, status_code=403)
+    """A browser that reaches /me signed in as someone else gets a plain page."""
+    return error_response(request, 403, "forbidden", copy=PRIVATE)
 
 
 class CloudflareAccessMiddleware(BaseHTTPMiddleware):

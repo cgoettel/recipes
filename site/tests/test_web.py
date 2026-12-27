@@ -70,7 +70,7 @@ def test_md_suffix_works(client: TestClient) -> None:
 
 
 def test_unknown_recipe_404s(client: TestClient) -> None:
-    r = client.get("/nope/not-a-recipe")
+    r = client.get("/nope/not-a-recipe", headers={"Accept": "text/html"})
     assert r.status_code == 404
     assert "Not here" in r.text
 

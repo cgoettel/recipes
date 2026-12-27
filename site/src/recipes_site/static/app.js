@@ -110,13 +110,8 @@
   }
   document.addEventListener("htmx:afterRequest", function (ev) {
     var elt = ev.detail.elt;
-    if (!ev.detail.successful) {
-      // htmx doesn't swap an error, so say so rather than leave it looking logged.
-      if (elt && elt.hasAttribute && elt.hasAttribute("data-owner-form")) {
-        owner.querySelector("[data-owner-status]").textContent = "Not logged: try again";
-      }
-      return;
-    }
+    if (!ev.detail.successful) return;
+    hideNotice();
     if (person && elt === person) {
       try {
         if (JSON.parse(ev.detail.xhr.responseText).owner) signedIn();
@@ -130,6 +125,41 @@
       elt.querySelector("[name=note]").value = "";
     }
   });
+
+  // htmx swaps nothing on an error, so a failed request would look like a dead
+  // button. This says what failed. The page-load half of the rule is errors.py.
+  var notice = document.getElementById("error-notice");
+  function hideNotice() { if (notice) notice.hidden = true; }
+  function requestFailed(ev) {
+    var elt = ev.detail.elt;
+    // The sign-in check fails for every visitor; that's its answer, not an error.
+    if (!notice || (person && elt === person)) return;
+    var status = ev.type === "htmx:sendError" ? 0 : ev.detail.xhr.status;
+    var saving = !!(elt && elt.hasAttribute && elt.hasAttribute("data-owner-form"));
+    var title = "That search didn't load.";
+    if (saving) title = "That wasn't logged.";
+    else if (owner && elt === owner) title = "Your cook log didn't load.";
+    var text = "The problem is on the site's side. Try again in a minute.";
+    // No answer at all is either no connection or an expired sign-in, whose
+    // redirect to Cloudflare Access the browser blocks.
+    if (status === 0) text = saving || elt === owner ? "You're offline, or need to sign in again." : "You may be offline.";
+    else if (status === 404) text = "This recipe was removed since the page loaded.";
+    else if (status < 500) text = "This page is out of date.";
+    if (saving && status < 500 && status !== 404) {
+      text += " Your note is still here: open your cook log in another tab, then log it again.";
+    }
+    notice.querySelector("[data-notice-title]").textContent = title;
+    notice.querySelector("[data-notice-text]").textContent = text;
+    // A reload would throw away the note.
+    notice.querySelector("[data-notice-reload]").hidden = saving;
+    notice.hidden = false;
+  }
+  document.addEventListener("htmx:responseError", requestFailed);
+  document.addEventListener("htmx:sendError", requestFailed);
+  if (notice) {
+    notice.querySelector("[data-notice-close]").addEventListener("click", hideNotice);
+    notice.querySelector("[data-notice-reload]").addEventListener("click", function () { location.reload(); });
+  }
 
   // Search on the index
   var search = document.querySelector("[data-search]");

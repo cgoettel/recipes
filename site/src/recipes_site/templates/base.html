@@ -75,6 +75,12 @@
   <main class="page">
     {% block content %}{% endblock %}
   </main>
+  {# What a failed htmx request says; htmx swaps nothing on an error. app.js fills it in. #}
+  <div id="error-notice" class="error-notice" role="alert" hidden>
+    <p><strong data-notice-title></strong> <span data-notice-text></span></p>
+    <button type="button" class="pill" data-notice-reload>Reload</button>
+    <button type="button" class="notice-close" data-notice-close aria-label="Dismiss"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
   <footer class="site-footer">
     <div class="stripes" aria-hidden="true">{% for s in st.footer %}<i style="width: {{ s.width }}%; background: var(--color-{{ s.color }})"></i>{% endfor %}</div>
     {% block footer %}<p>v{{ app_version }}</p>{% endblock %}

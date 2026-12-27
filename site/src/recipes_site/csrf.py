@@ -21,7 +21,8 @@ import secrets
 from typing import TYPE_CHECKING
 
 from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.responses import JSONResponse
+
+from recipes_site.errors import error_response
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable
@@ -46,7 +47,7 @@ class CSRFMiddleware(BaseHTTPMiddleware):
         if request.method not in SAFE_METHODS and _is_private(request.url.path):
             header = request.headers.get(CSRF_HEADER)
             if not token or not header or not secrets.compare_digest(token, header):
-                return JSONResponse({"detail": "CSRF token mismatch"}, status_code=403)
+                return error_response(request, 403, "CSRF token mismatch")
 
         response = await call_next(request)
         if not token and _is_private(request.url.path):

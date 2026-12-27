@@ -17,7 +17,6 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from markupsafe import Markup
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
-from sqlalchemy.exc import SQLAlchemyError
 
 from recipes_site import (
     __version__,
@@ -25,6 +24,7 @@ from recipes_site import (
     catalog,
     cooklog,
     counts,
+    errors,
     search,
     shopping,
     stripes,
@@ -481,17 +481,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             },
         )
 
-    @app.exception_handler(404)
-    async def not_found(request: Request, _exc: Exception) -> Response:
-        return templates.TemplateResponse(request, "404.html", {}, status_code=404)
-
-    @app.exception_handler(SQLAlchemyError)
-    async def database_down(request: Request, exc: Exception) -> Response:
-        # Only the cook log pages read the database; the recipes never do.
-        logger.warning("db.unavailable", path=request.url.path, error=str(exc))
-        if "text/html" in request.headers.get("accept", ""):
-            return templates.TemplateResponse(request, "unavailable.html", {}, status_code=503)
-        return JSONResponse({"detail": "the cook log is unavailable"}, status_code=503)
+    errors.install(app)
 
     # Last added runs first: Access turns strangers away before the CSRF check.
     app.add_middleware(CSRFMiddleware)

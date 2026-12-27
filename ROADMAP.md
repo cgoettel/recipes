@@ -7,9 +7,6 @@ session. Rules and conventions live in [`CLAUDE.md`](CLAUDE.md).
 
 ## Agent-ready
 
-- **[#29 "Keep every error inside the app"](https://gitlab.com/colby.goettel/recipes/-/work_items/29)**
-  (`priority::weeks`, milestone Site) — 404s and database outages already are; bad
-  addresses, crashes, and rejected requests still show bare JSON or text.
 - **[#16 "Rotate the README bot token before it expires"](https://gitlab.com/colby.goettel/recipes/-/work_items/16)**
   (`priority::someday`, milestone Maintenance, due 2027-10-19) — the `readme-bot` token
   CI uses to commit the generated README list expires 2027-10-24.

@@ -2,6 +2,11 @@
 
 The site's running version is the newest header here; CI bakes it into the image.
 
+## v0.9.9 (2026-12-27)
+
+- Every error stays inside the site (#29). A wrong address, a rejected request or a crash now shows a page with the header and menu, instead of bare JSON or text. Scripts still get JSON, 404s included.
+- A search or cook-log request that fails shows a short notice at the top of the screen saying what failed. A cook that didn't log keeps its note, so you can sign in again and log it.
+
 ## v0.9.8 (2026-10-28)
 
 - Searching hides the category chips, so on a phone the results sit right under the box instead of below a wall of chips. The hint line under the search box is gone, and "By name" is a full section heading with its count ("none" when no name matches), like the ingredient groups.
